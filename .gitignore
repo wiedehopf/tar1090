@@ -363,3 +363,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/.preview.pid
+/.preview.*.log
+/.production-release/
+/.production-release.tar

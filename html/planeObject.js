@@ -987,7 +987,9 @@ PlaneObject.prototype.updateIcon = function() {
     if (!this.markerIcon && !webgl)
         return;
 
-    let styleKey = (webgl ? '' : svgKey) + '!' + labelText + '!' + this.scale;
+    const labelAppearance = labelText ? modernAircraftLabelAppearance() : null;
+    let styleKey = (webgl ? '' : svgKey) + '!' + labelText + '!' + this.scale
+        + (labelAppearance ? '!' + labelAppearance.key : '');
 
     if (this.styleKey != styleKey || !this.marker.getStyle()) {
         this.styleKey = styleKey;
@@ -1006,6 +1008,7 @@ PlaneObject.prototype.updateIcon = function() {
                     offsetX: (this.shape.w *0.5*0.74*this.scale),
                     offsetY: labels_top ? (this.shape.w *-0.3*0.74*this.scale) : (this.shape.w *0.5*0.74*this.scale),
                     padding: [1, 0, -1, 2],
+                    ...(labelAppearance ? labelAppearance.options : {}),
                 }),
                 zIndex: this.zIndex,
             };
@@ -1751,7 +1754,7 @@ PlaneObject.prototype.updateMarker = function(moved) {
     }
     if (icaoType == null && this.squawk == 7777)
         icaoType = 'TWR';
-    let baseMarkerKey = this.category + "_"
+    let baseMarkerKey = modernAircraftIconsActive + "_" + this.category + "_"
         + this.typeDescription + "_" + this.wtc  + "_" + icaoType + '_' + (this.altitude == "ground") + eastbound;
 
     if (!this.shape || this.baseMarkerKey != baseMarkerKey) {
@@ -1766,7 +1769,7 @@ PlaneObject.prototype.updateMarker = function(moved) {
         if (!baseMarker) {
             baseMarker = ['pumpkin', 1];
         }
-        this.shape = shapes[baseMarker[0]];
+        this.shape = (modernAircraftIconsActive && modernAircraftShapes[baseMarker[0]]) || shapes[baseMarker[0]];
         this.baseScale = baseMarker[1] * 0.96;
     }
     this.scale = iconSize * this.baseScale;
@@ -2079,6 +2082,7 @@ PlaneObject.prototype.updateLines = function() {
                         font: labelFont,
                         offsetX: (otherDiag ? 4 : 8) * globalScale,
                         offsetY: (otherDiag ? -4 : 8) * globalScale,
+                        ...(modernAircraftIconsActive ? {...modernAircraftLabelAppearance().options, fill:fill} : {}),
                     }),
                     image: new ol.style.Circle({
                         radius: 2 * globalScale,

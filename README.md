@@ -53,6 +53,13 @@ Configuration should be preserved.
 - Make changes
 - run `./install.sh test` to install from your local directory
 
+## Optional Modern interface
+
+Classic remains the default. To opt in, open display settings and choose Modern
+under Interface appearance, or add `?interface=modern` to the page URL.
+The choice is remembered in this browser; selecting Classic restores its presentation.
+See [Modern interface development and preview](PREVIEW.md) for details and validation.
+
 
 ## Configuration part 1: History interval and number of snapshots / ptracks duration (optional)
 

@@ -1,0 +1,236 @@
+#layout_container { height:100%; position:relative; }
+/* All visual overrides are opt-in; Classic retains the upstream stylesheet. */
+.interface-switch { display:flex; background:#0b1626; border:1px solid #35455b; border-radius:8px; padding:3px; gap:3px; }
+.interface-switch button { border:0; border-radius:5px; background:transparent; color:#b7c6d8; padding:7px 13px; font:500 13px system-ui,sans-serif; cursor:pointer; }
+.interface-switch button[aria-pressed="true"] { background:#e9f2ff; color:#173450; box-shadow:0 1px 4px #0003; }
+#interface-list-button { position:fixed; right:16px; bottom:16px; z-index:1200; display:none; place-items:center; width:34px; height:38px; padding:0; border:1px solid #40536b; border-radius:8px; background:transparent; color:#e9f2ff; cursor:pointer; }
+#interface-list-button[aria-pressed="true"] { background:#e9f2ff; color:#173450; }
+.modern-icon { width:21px; height:21px; flex:none; pointer-events:none; vertical-align:middle; }
+#layout_container .modern-icon { display:none; }
+.appearance-setting { padding:8px 0 18px; max-width:400px; font:14px/1.5 system-ui,sans-serif; }
+.appearance-setting p { margin:6px 0 0; }
+.appearance-setting .interface-switch { margin-top:12px; }
+.appearance-setting .interface-switch button { flex:1; }
+.interface-switch :focus-visible { outline:3px solid #58b9ff; outline-offset:2px; }
+#interface-theme { margin-top:16px; padding-top:14px; border-top:1px solid #dce5ef; }
+#interface-theme[hidden] { display:none; }
+.theme-options { display:flex; gap:4px; }
+.theme-options button { flex:1; background:#e9eff6; color:#37536f; border:1px solid transparent; border-radius:6px; padding:8px; cursor:pointer; font:500 13px system-ui,sans-serif; }
+.theme-options button[aria-pressed="true"] { background:#245f93; color:#fff; }
+.theme-options button:disabled { opacity:.5; cursor:wait; }
+.theme-description { color:#60748a; font-size:12px; }
+.modern-interface .legacy-darkmode-option { display:none; }
+#basemap-comparison { padding:14px 0 5px; margin:16px 0 0; border-top:1px solid #dce5ef; border-bottom:1px solid #dce5ef; font:13px/1.4 system-ui,sans-serif; }
+#basemap-comparison[hidden] { display:none; }
+.basemap-caption { color:#37536f; font-size:14px; font-weight:650; margin:0 0 10px; }
+.basemap-options { display:flex; gap:4px; }
+#basemap-comparison .basemap-options button { display:block; flex:1; width:auto; background:#e9eff6; color:#37536f; border:1px solid transparent; border-radius:6px; font:500 13px system-ui,sans-serif; padding:8px 6px; text-align:center; cursor:pointer; }
+#basemap-comparison .basemap-options button[aria-pressed="true"] { background:#245f93; color:white; }
+#basemap-comparison .basemap-options button:focus-visible { outline:2px solid #3d8dcb; outline-offset:-2px; }
+#basemap-comparison .basemap-options button:disabled { opacity:.5; cursor:wait; }
+#basemap-status { font-size:12px; color:#536b81; margin:8px 0; }
+.map-dim-option { display:flex; align-items:center; gap:8px; margin:12px 0 0; font-size:14px; cursor:pointer; }
+.map-dim-option input { accent-color:#245f93; width:16px; height:16px; }
+
+.modern-interface { --BGCOLOR1:#f8fafc !important; --BGCOLOR2:#e9eff6 !important; --ACCENT:#245f93 !important; --TXTCOLOR1:#245f93 !important; --TXTCOLOR3:#61758a !important; --FS2:14px !important; --FS3:18px !important; }
+.modern-interface body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:#f8fafc; color:#1c3046; }
+.modern-interface #layout_container .modern-icon { display:inline-block; }
+.modern-interface #layout_container .buttonText { display:none; }
+.modern-interface #sidebar_container { border-left:1px solid #d3deea; background:#f8fafc; min-width:420px; max-width:65vw; box-shadow:-4px 0 20px #18334a0a; }
+.modern-interface #sidebar_canvas { padding:8px 12px; box-sizing:border-box; }
+.modern-interface .infoblock_heading a { color:#255d8c; }
+.modern-interface .infoBlockTitleText { color:#60748a; font-weight:450; font-size:13px; }
+.modern-interface #dump1090_total_ac,.modern-interface #dump1090_message_rate { font-size:18px; font-weight:650; color:#1c3852; letter-spacing:-.4px; }
+.modern-interface #dump1090_total_ac_positions { font-weight:650; }
+.modern-interface #sidebar-table > table { padding-bottom:8px; border-bottom:1px solid #dce5ef; margin-bottom:8px; border-spacing:0; }
+.modern-interface #sidebar-table > table td { padding:2px 0; }
+.modern-interface #sidebar-table > table > tbody > tr:has(#shrink_sidebar_button) { display:none; }
+.modern-interface[data-map-visible="false"] #sidebar-table > table > tbody > tr:has(#shrink_sidebar_button) { display:table-row; }
+.modern-interface[data-map-visible="false"] #sidebar_container { max-width:100%; }
+.modern-interface #sidebar-table > table > tbody > .rSpacer,
+.modern-interface #sidebar-table > table > tbody > .rSpacer td { padding:0; height:0; line-height:0; }
+.modern-interface #sidebar-table > table .infoBlockTitleText:has(#webinterface_link) { font-size:12px; padding-bottom:6px; }
+.modern-interface #planesTable { border-collapse:separate; border-spacing:0 2px; width:100%; font-size:13px; font-variant-numeric:tabular-nums; color:var(--TXTCOLOR2); }
+.modern-interface #planesTable td { padding:8px 7px; }
+.modern-interface #planesTable .aircraft_table_header { background:#e7eef6; color:#4b637b; box-shadow:none; }
+.modern-interface #planesTable .aircraft_table_header td { font-size:12px; font-weight:650; padding:10px 7px; }
+.modern-interface #planesTable tbody tr[data-source]:not([data-emergency="true"]) { background:color-mix(in srgb,var(--row-source-color) 72%,var(--BGCOLOR1)) !important; }
+.modern-interface #planesTable tbody tr[data-source]:nth-child(even):not([data-emergency="true"]) { background:color-mix(in srgb,var(--row-source-color) 58%,var(--BGCOLOR1)) !important; }
+.modern-interface #planesTable tbody tr[data-selected="true"]:not([data-emergency="true"]) { background:color-mix(in srgb,var(--row-source-color) 88%,var(--ACCENT)) !important; }
+.modern-interface #planesTable tbody tr { outline-offset:-2px; }
+.modern-interface #planesTable tbody tr:hover { outline:1px solid #4a8ec4; }
+.modern-interface #planesTable tbody tr[data-selected="true"] { outline:2px solid #3d8dcb; }
+.modern-interface #planesTable tbody td { border-bottom:1px solid color-mix(in srgb,var(--row-source-color) 55%,var(--BGCOLOR1)); }
+.modern-interface #planesTable tbody tr[data-emergency="true"] td { border-bottom-color:transparent; }
+.modern-interface #planesTable tbody td:first-child { box-shadow:inset 3px 0 var(--row-source-color); padding-left:9px; }
+.modern-interface #planesTable tbody tr[data-emergency="true"] td:first-child { box-shadow:none; }
+.modern-interface #planesTable td { white-space:nowrap; }
+.modern-interface #planesTable td:is([data-column="altitude"],[data-column="speed"],[data-column="vert_rate"],[data-column="sitedist"],[data-column="track"],[data-column="msgs"],[data-column="seen"],[data-column="rssi"],[data-column="lat"],[data-column="lon"],[data-column="wd"],[data-column="ws"]) { text-align:right; }
+.modern-interface #planesTable tbody td:not([data-column="flag"]):empty::before { content:'—'; opacity:.65; }
+.modern-interface #planesTable thead td[aria-sort="ascending"]::after { content:' ▴'; color:var(--TXTCOLOR1); }
+.modern-interface #planesTable thead td[aria-sort="descending"]::after { content:' ▾'; color:var(--TXTCOLOR1); }
+.modern-interface #planesTable td:first-child { border-radius:5px 0 0 5px; }
+.modern-interface #planesTable td:last-child { border-radius:0 5px 5px 0; }
+.modern-interface #header_side { top:14px; right:12px; width:44px; max-height:calc(100% - 75px); overflow-y:auto; scrollbar-width:none; border-radius:10px; background:#f8fafcf5; padding:4px; box-shadow:0 3px 15px #10273b26; }
+.modern-interface #header_top { top:14px; right:114px; height:44px; border-radius:10px; background:#f8fafcf5; padding:4px; box-shadow:0 3px 15px #10273b26; }
+.modern-interface .buttonContainer { margin:0; display:flex; align-items:center; gap:3px; }
+.modern-interface #header_side .buttonContainer { flex-direction:column; }
+.modern-interface #header_side .button,.modern-interface #header_top .button,.modern-interface .svgButton,.modern-interface .sidebar_button { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; margin:0; border-radius:7px; border:0; background:#f8fafc; background-image:none !important; color:#3a536d; cursor:pointer; box-sizing:border-box; transform:none; }
+.modern-interface #header_side .button:hover,.modern-interface #header_top .button:hover,.modern-interface .svgButton:hover,.modern-interface .sidebar_button:hover { background:#e5eef8; color:#154d7d; }
+.modern-interface #header_side .activeButton,.modern-interface #header_top .activeButton { background:#d9eaff; color:#15598e; box-shadow:inset 0 0 0 1px #b8d5f4; }
+.modern-interface .buttonSpacer { margin:2px 4px; width:26px; border-top:1px solid #dce5ef; }
+.modern-interface #toggle_sidebar_button.show_sidebar .modern-icon { transform:rotate(180deg); }
+.modern-interface #toggle_sidebar_button.show_sidebar,.modern-interface #expand_sidebar_button { transform:none; }
+.modern-interface #expand_sidebar_button .modern-icon { transform:rotate(180deg); }
+.modern-map-label { display:none; }
+.modern-interface[data-map-visible="false"] #shrink_sidebar_button { display:inline-flex; width:auto; gap:6px; padding:0 10px; }
+.modern-interface #shrink_sidebar_button .modern-map-label { display:inline; }
+.modern-interface .sidebar_button.hidden { display:none; }
+.modern-interface #splitter { background:none; width:5px; height:100%; top:0; }
+.modern-interface #splitter:hover { background:#8dbce1; }
+.modern-interface .layer-switcher { top:14px !important; right:72px !important; }
+.modern-interface .layer-switcher > button { width:38px; height:44px; border-radius:9px; background:#f8fafc !important; color:#3a536d; box-shadow:0 3px 15px #10273b26; }
+.modern-interface .ol-zoom { left:auto; right:18px; top:auto; bottom:40px; background:#f8fafc !important; padding:5px; border-radius:10px; box-shadow:0 3px 15px #10273b26; }
+.modern-interface .ol-zoom button { width:34px !important; height:34px !important; border-radius:6px; background:#f8fafc !important; color:#234a70 !important; font:24px system-ui,sans-serif; background-image:none !important; }
+.modern-interface .ol-zoom-in { margin-bottom:3px !important; }
+.modern-interface #tabs { background:transparent; border:0; padding:0; }
+.modern-interface .ui-widget { font-family:inherit; font-size:14px; }
+.modern-interface .ui-tabs .ui-tabs-nav { display:flex; gap:5px; background:#e8eff6; border:0; border-radius:8px; padding:3px; }
+.modern-interface .ui-tabs .ui-tabs-nav li { border:0; background:transparent; border-radius:5px; margin:0; }
+.modern-interface .ui-tabs .ui-tabs-nav li.ui-tabs-active { background:#fff; box-shadow:0 1px 4px #17344c18; }
+.modern-interface .ui-tabs .ui-tabs-nav li a { color:#405b75; padding:6px 10px; font-weight:550; }
+.modern-interface .ui-tabs .ui-tabs-panel { padding:10px 0; color:#1c3046; }
+.modern-interface input,.modern-interface select,.modern-interface .formButton,.modern-interface .greyButton { border:1px solid #c9d6e5; border-radius:6px; padding:7px 9px; background:#fff; color:#223d56; font:13px system-ui,sans-serif; height:auto; box-sizing:border-box; }
+.modern-interface .searchInput { width:145px; }
+.modern-interface .formButton { cursor:pointer; }
+.modern-interface .formButton:hover { background:#edf4fc; border-color:#89b1d3; }
+.modern-interface .formButton:disabled { opacity:.5; cursor:default; }
+.modern-interface input:focus-visible,.modern-interface button:focus-visible,.modern-interface [role="button"]:focus-visible { outline:3px solid #3d8dcb; outline-offset:2px; }
+/* Keep input focus inside the border so scrolling panels cannot crop it. */
+.modern-interface input:focus,.modern-interface select:focus,.modern-interface textarea:focus { outline:2px solid #3d8dcb; outline-offset:-2px; border-color:#3d8dcb; }
+.modern-interface #tab-search-table { width:100%; }
+.modern-interface #search_form,.modern-interface #jump_form { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:5px; align-items:center; line-height:1.4; margin:0; }
+.modern-interface #search_form { margin-bottom:8px; }
+.modern-interface #search_form > .infoBlockTitleText,.modern-interface #jump_form > .infoBlockTitleText { grid-column:1 / -1; }
+.modern-interface #search_form > input,.modern-interface #jump_form > input { width:100%; min-width:0; }
+.modern-interface #settings_infoblock { top:80px; left:20px; border:1px solid #cbd8e6; border-radius:14px; box-shadow:0 16px 48px #142c4533; padding:26px; max-height:calc(100% - 115px); box-sizing:border-box; }
+.modern-interface .settingsOptionContainer { padding:7px 0; }
+.modern-interface .settingsText { line-height:1.5; color:#304a62; }
+.modern-interface .settingsCloseBox,.modern-interface .infoblockCloseBox { background-image:none; display:grid; place-items:center; width:28px; height:28px; border-radius:6px; color:#536b81; }
+.modern-interface { --detail-width:clamp(280px,22vw,340px); }
+.modern-interface #selected_infoblock { width:var(--detail-width) !important; box-sizing:border-box; border-right:1px solid #cfdae7; box-shadow:4px 0 24px #172b4215; overflow:auto; }
+.modern-interface #infoblock-container { padding:16px; box-sizing:border-box; height:auto; min-height:100%; overflow:visible; overflow-wrap:anywhere; }
+.modern-interface #infoblock-container .infoSectionTable { table-layout:fixed; }
+.modern-interface #infoblock-container .modern-detail-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:baseline; gap:4px 12px; padding:4px 0; border-bottom:1px solid #dce5ef; }
+.modern-interface #infoblock-container .modern-detail-row > .infoHeading { grid-column:1; margin:0; min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.5; }
+.modern-interface #infoblock-container .modern-detail-row > .infoData { grid-column:2; float:none; margin:0; min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; line-height:1.5; text-align:right; }
+.modern-interface #infoblock-container .infoData { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.modern-interface #infoblock-container .highlightedTitle { width:100%; box-sizing:border-box; padding-right:26px; }
+.modern-interface #infoblock-container img,.modern-interface #selected_photo { max-width:100%; height:auto; }
+.modern-interface #selected_photo,.modern-interface #airplanePhoto { width:100% !important; }
+.modern-interface #photo_container { height:auto !important; }
+.modern-interface #copyrightInfo { font-size:12px; line-height:1.5; padding:5px 0 10px; overflow-wrap:anywhere; }
+.modern-interface #infoblock-container button { max-width:100%; white-space:normal; overflow-wrap:anywhere; padding:8px; margin:3px 0; box-sizing:border-box; }
+.modern-interface #infoblock-container .bottom-info-text { white-space:normal; line-height:1.5; }
+.modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) .ol-scale-line,
+.modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) #zoomLevel { left:calc(var(--detail-width) + 8px) !important; }
+.modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) #replayBar { left:calc(var(--detail-width) + 8px) !important; }
+.modern-interface .infoBlockSection { border-bottom:1px solid #dce5ef; padding:12px 5px; }
+.modern-interface .infoHeading { color:#60748a; }
+.modern-interface .infoData { font-variant-numeric:tabular-nums; color:#183951; font-weight:550; }
+.modern-interface .identLarge { font-size:22px; letter-spacing:-.6px; }
+.modern-interface #highlighted_infoblock { border:1px solid #cfdae7; border-radius:10px; box-shadow:0 6px 24px #172b4226; }
+.modern-interface #highlighted_infoblock .infoBlockSection > div:has(> .infoData) { display:flow-root; padding:4px 0; border-bottom:1px solid #dce5ef; }
+.modern-interface .legend { gap:4px; font-size:12px; padding-top:18px; }
+.modern-interface .legendTitle { border-radius:4px; padding:2px 6px; }
+.modern-interface .sectionTitle { border-radius:5px; background:#254d70; }
+.modern-interface #altitude_chart_button { background-image:none; background-color:#f8fafc; color:#315976; border:1px solid #cbd8e6; border-radius:6px; min-width:28px; min-height:28px; }
+
+/* The native dark-mode preference also selects the matching aircraft table palette. */
+.modern-interface[data-theme="dark"] { color-scheme:dark; --BGCOLOR1:#172638 !important; --BGCOLOR2:#223449 !important; --ACCENT:#397fb6 !important; --TXTCOLOR1:#8fcaff !important; --TXTCOLOR3:#adc0d5 !important; }
+.modern-interface[data-theme="dark"] body,
+.modern-interface[data-theme="dark"] #sidebar_container,
+.modern-interface[data-theme="dark"] #interface-menu { background:#172638; color:#e2ebf5; }
+.modern-interface[data-theme="dark"] #header_side,
+.modern-interface[data-theme="dark"] #header_top { background:#172638f5; }
+.modern-interface[data-theme="dark"] #interface-menu p,
+.modern-interface[data-theme="dark"] .theme-description,
+.modern-interface[data-theme="dark"] .infoBlockTitleText,
+.modern-interface[data-theme="dark"] .infoHeading,
+.modern-interface[data-theme="dark"] #basemap-status { color:#adc0d5; }
+.modern-interface[data-theme="dark"] .infoData,
+.modern-interface[data-theme="dark"] .settingsText,
+.modern-interface[data-theme="dark"] .basemap-caption,
+.modern-interface[data-theme="dark"] #dump1090_total_ac,
+.modern-interface[data-theme="dark"] #dump1090_message_rate,
+.modern-interface[data-theme="dark"] .ui-tabs .ui-tabs-panel { color:#e2ebf5; }
+.modern-interface[data-theme="dark"] .infoblock_heading a,
+.modern-interface[data-theme="dark"] #interface-menu a,
+.modern-interface[data-theme="dark"] #interface-menu button { color:#8fcaff; }
+.modern-interface[data-theme="dark"] #header_side .button,
+.modern-interface[data-theme="dark"] #header_top .button,
+.modern-interface[data-theme="dark"] .svgButton,
+.modern-interface[data-theme="dark"] .sidebar_button { background:#172638; color:#c4d7eb; }
+.modern-interface[data-theme="dark"] .layer-switcher > button,
+.modern-interface[data-theme="dark"] .ol-zoom,
+.modern-interface[data-theme="dark"] .ol-zoom button { background:#172638 !important; color:#c4d7eb !important; }
+.modern-interface[data-theme="dark"] #header_side .button:hover,
+.modern-interface[data-theme="dark"] #header_top .button:hover,
+.modern-interface[data-theme="dark"] .svgButton:hover,
+.modern-interface[data-theme="dark"] .sidebar_button:hover,
+.modern-interface[data-theme="dark"] #interface-menu button:hover,
+.modern-interface[data-theme="dark"] #interface-menu a:hover { background:#263e58; }
+.modern-interface[data-theme="dark"] #header_side .activeButton,
+.modern-interface[data-theme="dark"] #header_top .activeButton { background:#294d72; color:#b9ddff; box-shadow:inset 0 0 0 1px #4b759e; }
+.modern-interface[data-theme="dark"] #planesTable .aircraft_table_header,
+.modern-interface[data-theme="dark"] .ui-tabs .ui-tabs-nav,
+.modern-interface[data-theme="dark"] .theme-options button,
+.modern-interface[data-theme="dark"] #basemap-comparison .basemap-options button { background:#223449; color:#c4d7eb; }
+.modern-interface[data-theme="dark"] .theme-options button[aria-pressed="true"],
+.modern-interface[data-theme="dark"] #basemap-comparison .basemap-options button[aria-pressed="true"] { background:#326b9c; color:#fff; }
+.modern-interface[data-theme="dark"] .ui-tabs .ui-tabs-nav li.ui-tabs-active { background:#35516f; }
+.modern-interface[data-theme="dark"] .ui-tabs .ui-tabs-nav li a { color:#d4e4f5; }
+.modern-interface[data-theme="dark"] input,
+.modern-interface[data-theme="dark"] select,
+.modern-interface[data-theme="dark"] .formButton,
+.modern-interface[data-theme="dark"] .greyButton,
+.modern-interface[data-theme="dark"] #infoblock-container button { background:#101e2f; color:#e2ebf5; border-color:#3a5069; }
+.modern-interface[data-theme="dark"] .formButton:hover { background:#263e58; }
+.modern-interface[data-theme="dark"] #sidebar_container,
+.modern-interface[data-theme="dark"] #sidebar-table > table,
+.modern-interface[data-theme="dark"] #selected_infoblock,
+.modern-interface[data-theme="dark"] #highlighted_infoblock,
+.modern-interface[data-theme="dark"] .infoBlockSection,
+.modern-interface[data-theme="dark"] #infoblock-container .modern-detail-row,
+.modern-interface[data-theme="dark"] #highlighted_infoblock .infoBlockSection > div:has(> .infoData),
+.modern-interface[data-theme="dark"] #settings_infoblock,
+.modern-interface[data-theme="dark"] #interface-menu,
+.modern-interface[data-theme="dark"] #interface-theme,
+.modern-interface[data-theme="dark"] #basemap-comparison,
+.modern-interface[data-theme="dark"] .buttonSpacer { border-color:#344b64; }
+.modern-interface .settingsCloseBox,.modern-interface .infoblockCloseBox { filter:none !important; }
+.modern-interface[data-theme="dark"] .settingsCloseBox,
+.modern-interface[data-theme="dark"] .infoblockCloseBox { color:#adc0d5; }
+.modern-interface[data-theme="dark"] #altitude_chart_button { background:#172638; color:#c4d7eb; border-color:#344b64; }
+@media (max-width:760px) {
+
+
+    .interface-brand,.interface-actions { gap:8px; }
+    .brand-place,.brand-divider,.brand-caption,.preview-badge { display:none; }
+    .interface-brand strong { font-size:17px; }
+    .interface-brand > .modern-icon { width:22px; }
+    .interface-switch button { padding:7px 9px; }
+    .modern-interface #interface-list-button { display:grid; }
+    .modern-interface #sidebar_container { position:fixed; top:0; right:0; bottom:0; height:auto !important; width:100vw !important; min-width:0; max-width:100vw; display:none !important; }
+    .modern-interface.modern-list-open #sidebar_container { display:flex !important; z-index:1000; }
+    .modern-interface #selected_infoblock { position:fixed; top:auto; bottom:0; left:0; width:100% !important; height:46vh !important; z-index:1100; border-top:1px solid #cbd8e6; border-radius:12px 12px 0 0; }
+    .modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) .ol-scale-line,
+    .modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) #zoomLevel { left:8px !important; }
+    .modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) #replayBar { left:0 !important; }
+    .modern-interface #sidebar_canvas { padding:8px 9px; }
+    .modern-interface #settings_infoblock { left:8px; right:8px; top:70px; padding:20px 14px; }
+    .modern-interface .settingsColumn { display:block; width:auto; }
+    .modern-interface #header_side { right:8px; top:10px; }
+    .modern-interface #header_top { right:108px; top:10px; }
+    .modern-interface .layer-switcher { top:10px !important; right:66px !important; }
+}
