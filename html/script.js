@@ -1310,6 +1310,7 @@ function earlyInitPage() {
     document.title = PageName;
 
     initializeUnitsSelector();
+    initializeTrackColorSelector();
     TAR.planeMan.init();
 
     if (loStore['sidebar_width'] != null)
@@ -5002,6 +5003,36 @@ function adjustInfoBlock() {
     }
 }
 
+function validTrackColorBy(value) {
+    return value == 'altitude' || Object.prototype.hasOwnProperty.call(ColorByProperty, value);
+}
+
+function initializeTrackColorSelector() {
+    if (usp.has('trackColorBy') && validTrackColorBy(usp.get('trackColorBy'))) {
+        trackColorBy = usp.get('trackColorBy');
+    } else if (validTrackColorBy(loStore['trackColorBy'])) {
+        trackColorBy = loStore['trackColorBy'];
+    }
+    if (!validTrackColorBy(trackColorBy)) {
+        trackColorBy = 'altitude';
+    }
+
+    jQuery('#track_color_selector')
+        .val(trackColorBy)
+        .on('change', function (e) {
+            if (!validTrackColorBy(e.target.value))
+                return;
+            loStore['trackColorBy'] = trackColorBy = e.target.value;
+            // segments are split according to the selected property, rebuild the tracks from the traces if possible
+            if (loadFinished && !replay) {
+                for (let i in SelPlanes) {
+                    SelPlanes[i].processTrace();
+                }
+            }
+            remakeTrails();
+        });
+}
+
 function initializeUnitsSelector() {
     // Get display unit preferences from local storage otherwise use value previously set defaults.js or config.js
     if (loStore.getItem('displayUnits')) {
@@ -6626,6 +6657,9 @@ function updateAddressBar() {
         if (traceOpts.showTime) {
             string += '&timestamp=';
             string += Math.ceil(traceOpts.showTime);
+        }
+        if (trackColorBy != 'altitude') {
+            string += '&trackColorBy=' + trackColorBy;
         }
     }
 

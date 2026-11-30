@@ -376,10 +376,16 @@ PlaneObject.prototype.updateTrackPrev = function() {
     this.prev_alt_rounded = this.alt_rounded;
     this.prev_alt_geom = this.alt_geom;
     this.prev_speed = this.speed;
+    this.prev_props = this.trackProps();
     this.prev_rId = this.rId;
     this.prev_dataSource = this.dataSource;
 
     return true;
+};
+
+// values a track can be colored by, see trackColorBy
+PlaneObject.prototype.trackProps = function() {
+    return { gs: this.gs, vs: this.vert_rate, ias: this.ias, rssi: this.rssi };
 };
 
 // Appends data to the running track so we can get a visual tail on the plane
@@ -421,6 +427,7 @@ PlaneObject.prototype.updateTrack = function(now, last, serverTrack, stale) {
             alt_geom: this.alt_geom,
             position: this.position,
             speed: this.speed,
+            props: this.trackProps(),
             ts: now,
             track: this.rotation,
             leg: is_leg,
@@ -568,6 +575,7 @@ PlaneObject.prototype.updateTrack = function(now, last, serverTrack, stale) {
         || tempTrails
         || debugAll
         || serverTrack
+        || (trackColorBy != 'altitude' && trackColorValue(this.prev_props) !== trackColorValue(lastseg.props))
         || !globeIndex && (
             track_change > 5
             || Math.abs(this.prev_speed - lastseg.speed) > 10
@@ -640,6 +648,7 @@ PlaneObject.prototype.updateTrack = function(now, last, serverTrack, stale) {
                 alt_geom: this.prev_alt_geom,
                 position: this.prev_position,
                 speed: this.prev_speed,
+                props: this.prev_props,
                 ts: this.prev_time,
                 track: this.prev_rot,
                 leg: is_leg,
@@ -811,20 +820,65 @@ function altitudeColor(altitude) {
                 break;
             }
         }
-        let lpoints = ColorByAlt.air.l;
-        lpoints = lpoints.length ? lpoints : [{h:0, val:lpoints}];
-        l = lpoints[0].val;
-        for (let i = lpoints.length-1; i >= 0; --i) {
-            if (h > lpoints[i].h) {
-                if (i == lpoints.length-1) {
-                    l = lpoints[i].val;
-                } else {
-                    l = lpoints[i].val + (lpoints[i+1].val - lpoints[i].val) * (h - lpoints[i].h) / (lpoints[i+1].h - lpoints[i].h)
-                }
-                break;
+        l = hueLightness(h);
+    }
+    return finishColor(h, s, l);
+}
+
+// lightness for a hue according to ColorByAlt.air.l
+function hueLightness(h) {
+    let lpoints = ColorByAlt.air.l;
+    lpoints = lpoints.length ? lpoints : [{h:0, val:lpoints}];
+    let l = lpoints[0].val;
+    for (let i = lpoints.length-1; i >= 0; --i) {
+        if (h > lpoints[i].h) {
+            if (i == lpoints.length-1) {
+                l = lpoints[i].val;
+            } else {
+                l = lpoints[i].val + (lpoints[i+1].val - lpoints[i].val) * (h - lpoints[i].h) / (lpoints[i+1].h - lpoints[i].h)
             }
+            break;
         }
     }
+    return l;
+}
+
+// rounded value of the property the tracks are colored by, null if unknown
+function trackColorValue(props) {
+    const scale = ColorByProperty[trackColorBy];
+    const val = props ? props[trackColorBy] : null;
+    if (!scale || val == null || isNaN(val))
+        return null;
+    return scale.step * Math.round(val / scale.step);
+}
+
+function propertyColor(val) {
+    if (val == null)
+        return finishColor(ColorByAlt.unknown.h, ColorByAlt.unknown.s, ColorByAlt.unknown.l);
+
+    const hpoints = ColorByProperty[trackColorBy].h;
+    let h = hpoints[0].h;
+    for (let i = hpoints.length-1; i >= 0; --i) {
+        if (val > hpoints[i].val) {
+            if (i == hpoints.length-1) {
+                h = hpoints[i].h;
+            } else {
+                h = hpoints[i].h + (hpoints[i+1].h - hpoints[i].h) * (val - hpoints[i].val) / (hpoints[i+1].val - hpoints[i].val);
+            }
+            break;
+        }
+    }
+    return finishColor(h, ColorByAlt.air.s, hueLightness(h));
+}
+
+// HSL color of a track segment (or any object with altitude and props) according to trackColorBy
+function trackColor(segment) {
+    if (!ColorByProperty[trackColorBy])
+        return altitudeColor(segment.altitude);
+    return propertyColor(trackColorValue(segment.props));
+}
+
+function finishColor(h, s, l) {
     if (darkerColors) {
         l *= 0.8;
         s *= 0.7;
@@ -1085,6 +1139,8 @@ PlaneObject.prototype.processTrace = function() {
     planeCloneState(tempPlane, this);
 
     this.position = null;
+    // trace points only carry rssi in their occasional detailed records, don't use the current value for old points
+    this.rssi = null;
 
     if (this.fullTrace && this.recentTrace && this.fullTrace.length > 0 && this.recentTrace.length > 0) {
         let t1 = this.fullTrace.trace;
@@ -1275,6 +1331,10 @@ PlaneObject.prototype.processTrace = function() {
         this.altitude = state.altitude;
         this.alt_rounded = state.alt_rounded;
         this.speed = state.speed;
+        this.gs = state.gs;
+        this.vert_rate = state.vert_rate;
+        this.ias = state.ias;
+        this.rssi = state.rssi;
         this.track = state.track;
         this.rotation = state.rotation;
 
@@ -1308,6 +1368,7 @@ PlaneObject.prototype.processTrace = function() {
                 alt_geom: this.alt_geom,
                 position: this.position,
                 speed: this.speed,
+                props: this.trackProps(),
                 ts: this.position_time,
                 track: this.rotation,
                 rId: this.rId,
@@ -1392,6 +1453,10 @@ PlaneObject.prototype.updatePositionData = function(now, last, data, init) {
                 altitude: this.altitude,
                 alt_rounded: this.alt_rounded,
                 speed: this.speed,
+                gs: this.gs,
+                vert_rate: this.vert_rate,
+                ias: this.ias,
+                rssi: this.rssi,
                 track: this.track,
                 rotation: this.rotation,
             });
@@ -1815,9 +1880,9 @@ PlaneObject.prototype.updateMarker = function(moved) {
 };
 
 
-// return the styling of the lines based on altitude
+// return the styling of the lines based on altitude or the property selected by trackColorBy
 function altitudeLines (segment) {
-    let colorArr = altitudeColor(segment.altitude);
+    let colorArr = trackColor(segment);
     if (segment.estimated)
         colorArr = [colorArr[0], colorArr[1], colorArr[2] * 0.8];
     //let color = 'hsl(' + colorArr[0].toFixed(0) + ', ' + colorArr[1].toFixed(0) + '%, ' + colorArr[2].toFixed(0) + '%)';
@@ -2120,7 +2185,7 @@ PlaneObject.prototype.updateLines = function() {
         this.heading_feature = new ol.Feature(line);
         this.heading_feature.setStyle(new ol.style.Style({
             stroke: new ol.style.Stroke({
-                color: monochromeTracks || hslToRgb(altitudeColor(this.altitude)),
+                color: monochromeTracks || hslToRgb(trackColor({ altitude: this.altitude, props: this.trackProps() })),
                 width: newWidth,
                 lineDash: [4 * newWidth, 6 * newWidth],
             })
@@ -2568,6 +2633,7 @@ PlaneObject.prototype.updateTraceData = function(state, _now) {
         this.alt_geom = data.alt_geom;
         this.ias = data.ias;
         this.tas = data.tas;
+        this.rssi = (data.rssi == null) ? null : data.rssi;
         this.track = data.track;
         this.mag_heading = data.mag_heading;
         this.true_heading = data.true_heading;
@@ -2718,6 +2784,7 @@ PlaneObject.prototype.cross180 = function(on_ground, is_leg) {
         alt_geom: this.prev_alt_geom,
         position: this.prev_position,
         speed: this.prev_speed,
+        props: this.prev_props,
         ts: this.prev_time,
         track: this.prev_rot,
         leg: is_leg,
@@ -2733,6 +2800,7 @@ PlaneObject.prototype.cross180 = function(on_ground, is_leg) {
         alt_geom: this.prev_alt_geom,
         position: this.prev_position,
         speed: this.prev_speed,
+        props: this.prev_props,
         track: this.prev_rot,
         ts: NaN,
         noLabel: true,
@@ -2748,6 +2816,7 @@ PlaneObject.prototype.cross180 = function(on_ground, is_leg) {
         alt_geom: this.prev_alt_geom,
         position: this.prev_position,
         speed: this.prev_speed,
+        props: this.prev_props,
         track: this.prev_rot,
         ts: NaN,
         noLabel: true,
