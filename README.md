@@ -358,6 +358,15 @@ sudo /usr/local/share/tar1090/getupintheair.sh XXXXX 3048 978
 sudo /usr/local/share/tar1090/getupintheair.sh XXXXX 12192 adsbx
 ```
 
+## Custom GeoJSON overlays
+
+All `.geojson` files in the `html/geojson/custom/` folder are added to the map as overlays in the Custom layer group.
+The layer name is the file name without the `.geojson` extension.
+The overlays are visible by default; hiding one is remembered by the browser.
+
+Files can be placed in the `html/geojson/custom/` folder of the tar1090 source used for installing or in an installed instance's `html/geojson/custom/` folder (`/usr/local/share/tar1090/html/geojson/custom/` by default).
+Run the install / update command afterwards: it keeps the installed custom files and regenerates `geojson/custom/index.json`, which lists the files for the webinterface.
+
 ## /tar1090/?pTracks
 
 ![Screenshot2](https://raw.githubusercontent.com/wiedehopf/tar1090/screenshots/screenshot4.png)
