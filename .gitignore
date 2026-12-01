@@ -363,3 +363,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Custom GeoJSON overlays (user specific, see README: Custom GeoJSON overlays)
+html/geojson/custom/*
+!html/geojson/custom/.gitkeep

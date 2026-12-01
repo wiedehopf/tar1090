@@ -358,6 +358,36 @@ sudo /usr/local/share/tar1090/getupintheair.sh XXXXX 3048 978
 sudo /usr/local/share/tar1090/getupintheair.sh XXXXX 12192 adsbx
 ```
 
+## Custom GeoJSON overlays
+
+All `.geojson` files in the `html/geojson/custom/` folder are added to the map as overlays in the Custom layer group.
+The layer name is the file name without the `.geojson` extension.
+The overlays are visible by default; hiding one is remembered by the browser.
+
+Files can be placed in the `html/geojson/custom/` folder of the tar1090 source used for installing or in an installed instance's `html/geojson/custom/` folder (`/usr/local/share/tar1090/html/geojson/custom/` by default).
+Run the install / update command afterwards: it keeps the installed custom files and regenerates `geojson/custom/index.json`, which lists the files for the webinterface.
+
+Each feature can be styled with [simplestyle](https://github.com/mapbox/simplestyle-spec) properties; missing properties use the defaults shown:
+
+| Property | Default | Applies to |
+| --- | --- | --- |
+| `stroke` | `#0096ff` | lines, polygon outlines |
+| `stroke-width` | `1` | lines, polygon outlines |
+| `stroke-opacity` | `1` | lines, polygon outlines |
+| `fill` | `#0096ff` | polygons |
+| `fill-opacity` | `0.3` | polygons |
+| `marker-color` | value of `stroke` | points (drawn as circles) |
+| `marker-size` | `small` | points: `small`, `medium` or `large` |
+| `name` | none | text label |
+
+Colors can be any CSS color (`#rrggbb`, `rgb()`, `rgba()`, named colors). Example:
+
+```json
+{ "type": "Feature",
+  "properties": { "name": "RWY 09L", "stroke": "#808080", "stroke-width": 2, "fill": "#808080", "fill-opacity": 0.5 },
+  "geometry": { "type": "Polygon", "coordinates": [[[-0.48, 51.47], [-0.43, 51.47], [-0.43, 51.48], [-0.48, 51.48], [-0.48, 51.47]]] } }
+```
+
 ## /tar1090/?pTracks
 
 ![Screenshot2](https://raw.githubusercontent.com/wiedehopf/tar1090/screenshots/screenshot4.png)

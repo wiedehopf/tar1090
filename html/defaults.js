@@ -124,6 +124,46 @@ let monochromeTracks = null;
 // covering this many minutes at the current ground speed, 0 disables
 let headingLineMinutes = 0;
 
+// property used to color the tracks, aircraft icons and color legend: 'altitude', 'gs', 'vs', 'ias' or 'rssi'
+// (can be changed in the settings, the selection there is remembered by the browser)
+let trackColorBy = 'altitude';
+
+// value-to-hue mappings used when the tracks are colored by something other than altitude
+// gs / ias in knots, vs in ft/min, rssi in dBFS
+// hues for intermediate values are linearly interpolated, values outside the range use the first / last hue
+// step: values are rounded to this, a track segment ends when the rounded value changes
+// saturation / lightness are taken from ColorByAlt.air, unknown values use ColorByAlt.unknown
+let ColorByProperty = {
+    gs: { step: 10, h: [
+        { val: 0, h: 20 },
+        { val: 150, h: 72 },
+        { val: 300, h: 140 },
+        { val: 450, h: 220 },
+        { val: 600, h: 300 },
+    ]},
+    ias: { step: 10, h: [
+        { val: 0, h: 20 },
+        { val: 100, h: 72 },
+        { val: 200, h: 140 },
+        { val: 300, h: 220 },
+        { val: 400, h: 300 },
+    ]},
+    vs: { step: 250, h: [
+        { val: -3000, h: 0 },   // descending: red
+        { val: -1000, h: 30 },
+        { val: 0, h: 120 },     // level: green
+        { val: 1000, h: 200 },
+        { val: 3000, h: 270 },  // climbing: blue / purple
+    ]},
+    rssi: { step: 2, h: [
+        { val: -40, h: 0 },     // weak: red
+        { val: -30, h: 30 },
+        { val: -20, h: 60 },
+        { val: -10, h: 120 },
+        { val: -3, h: 200 },    // strong: blue
+    ]},
+};
+
 let altitudeChartDefaultState = true;
 
 // HSL for planes that are squawking IDENT
