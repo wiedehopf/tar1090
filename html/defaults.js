@@ -124,7 +124,7 @@ let monochromeTracks = null;
 // covering this many minutes at the current ground speed, 0 disables
 let headingLineMinutes = 0;
 
-// property used to color the tracks: 'altitude', 'gs', 'vs', 'ias' or 'rssi'
+// property used to color the tracks, aircraft icons and color legend: 'altitude', 'gs', 'vs', 'ias' or 'rssi'
 // (can be changed in the settings, the selection there is remembered by the browser)
 let trackColorBy = 'altitude';
 

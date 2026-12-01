@@ -141,7 +141,7 @@
 // covering this many minutes at the current ground speed, 0 disables
 // headingLineMinutes = 5;
 
-// property used to color the tracks: 'altitude', 'gs', 'vs', 'ias' or 'rssi'
+// property used to color the tracks, aircraft icons and color legend: 'altitude', 'gs', 'vs', 'ias' or 'rssi'
 // the color scales for gs / vs / ias / rssi are defined by ColorByProperty in defaults.js
 // trackColorBy = 'altitude';
 

@@ -724,12 +724,14 @@ PlaneObject.prototype.getMarkerColor = function(options) {
     }
 
     let alt = options.noRound ? this.altitude : this.alt_rounded;
-    if (this.category == 'C3' || this.icaoType == 'TWR' || (this.icaoType == null && this.squawk == 7777))
+    const structure = (this.category == 'C3' || this.icaoType == 'TWR' || (this.icaoType == null && this.squawk == 7777));
+    if (structure)
         alt = 'ground';
 
     let h, s, l;
 
-    let colorArr = altitudeColor(alt);
+    const byProperty = ColorByProperty[trackColorBy] && !structure;
+    let colorArr = byProperty ? propertyColor(trackColorValue(this.trackProps())) : altitudeColor(alt);
 
     h = colorArr[0];
     s = colorArr[1];
@@ -742,7 +744,7 @@ PlaneObject.prototype.getMarkerColor = function(options) {
         s += ColorByAlt.stale.s;
         l += ColorByAlt.stale.l;
     }
-    if (alt == "ground") {
+    if (alt == "ground" && !byProperty) {
         l += 15;
     }
 
