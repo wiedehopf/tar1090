@@ -758,21 +758,10 @@ function createBaseLayers() {
     }
 
     if (enableIMS) {
-        // Israel Meteorological Service radar: a transparent PNG every 5 minutes, named in
-        // Israel local time and published ~5-10 minutes late. ims.gov.il sends no CORS header,
-        // so the frame list can't be fetched; compute the newest name and step back until one loads.
-        // Bounds are the ones ims.gov.il uses for this product.
-        const imsExtent = ol.proj.transformExtent(
-            [31.7662931774178858, 29.4468656950938161, 37.864813247553009, 34.5318966003582659],
-            'EPSG:4326', 'EPSG:3857');
-        const imsBase = 'https://ims.gov.il/sites/default/files/ims_data/map_images/IMSRadar4GIS/IMSRadar4GIS_';
-        const imsFormat = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jerusalem', year: 'numeric',
-            month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
-        const imsStamp = function(date) {
-            const p = Object.fromEntries(imsFormat.formatToParts(date).map(x => [x.type, x.value]));
-            return p.year + p.month + p.day + p.hour + p.minute;
-        };
-
+        // Israel Meteorological Service radar: one PNG every 5 minutes, named in Israel time and
+        // published a few minutes late. ims.gov.il has no CORS header on its frame list, so guess
+        // the newest name and step back on error. Bounds are the ones ims.gov.il uses.
+        const imsExtent = ol.proj.transformExtent([31.766293, 29.446866, 37.864813, 34.531897], 'EPSG:4326', 'EPSG:3857');
         const imsRadar = new ol.layer.Image({
             name: 'ims_radar',
             title: 'IMS Radar (Israel)',
@@ -782,32 +771,32 @@ function createBaseLayers() {
             zIndex: 99,
         });
 
-        let imsShown = '';
-        g.refreshImsRadar = function(back = 0) {
+        let imsUrl, imsInterval;
+        const loadIms = function(back = 1) {
             if (back > 12)
-                return; // nothing published in the last hour, keep what is shown
-            const stamp = imsStamp(new Date(Math.floor(Date.now() / 300000) * 300000 - back * 300000));
-            const url = imsBase + stamp + '_0.png';
-            if (url == imsShown)
                 return;
-            const probe = new Image();
-            probe.onload = function() {
-                imsShown = url;
-                imsRadar.setSource(new ol.source.ImageStatic({
-                    url: url,
-                    imageExtent: imsExtent,
-                    attributions: 'Israel Meteorological Service ' + stamp.slice(8, 10) + ':' + stamp.slice(10),
-                }));
+            // sv-SE formats as "YYYY-MM-DD HH:MM:SS"; keep the digits up to the minute
+            const stamp = new Date((Math.floor(Date.now() / 300e3) - back) * 300e3)
+                .toLocaleString('sv-SE', {timeZone: 'Asia/Jerusalem'}).replace(/\D/g, '').slice(0, 12);
+            const url = 'https://ims.gov.il/sites/default/files/ims_data/map_images/IMSRadar4GIS/IMSRadar4GIS_' + stamp + '_0.png';
+            if (url == imsUrl)
+                return;
+            // preload so a missing frame never blanks the layer
+            const img = new Image();
+            img.onerror = () => loadIms(back + 1);
+            img.onload = function() {
+                imsUrl = url;
+                imsRadar.setSource(new ol.source.ImageStatic({ url: url, imageExtent: imsExtent,
+                    attributions: 'IMS radar ' + stamp.slice(8, 10) + ':' + stamp.slice(10) }));
             };
-            probe.onerror = function() { g.refreshImsRadar(back + 1); };
-            probe.src = url;
+            img.src = url;
         };
 
         imsRadar.on('change:visible', function(evt) {
-            clearInterval(g.refreshImsRadarInterval);
+            clearInterval(imsInterval);
             if (evt.target.getVisible()) {
-                g.refreshImsRadar();
-                g.refreshImsRadarInterval = window.setInterval(g.refreshImsRadar, 2 * 60 * 1000);
+                loadIms();
+                imsInterval = setInterval(loadIms, 2 * 60 * 1000);
             }
         });
 
