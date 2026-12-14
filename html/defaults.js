@@ -84,6 +84,8 @@ let noaaInfraredOpacity = 0.35;
 let noaaRadarOpacity = 0.35;
 let openAIPOpacity = 0.70;
 let tfrOpacity = 0.70;
+// GeoJSON for the TFRs overlay: FAA TFRs from tfr.faa.gov, rebuilt hourly
+let tfrUrl = 'https://raw.githubusercontent.com/Mattbusel/faa-tfr-geojson/data/tfr.geojson';
 
 let offlineMapDetail = -1;
 let offlineMapDetailOFM = -1;

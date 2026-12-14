@@ -534,9 +534,9 @@ function createBaseLayers() {
                 'fill-color': [255, 0, 0, 0.08],
                 'text-value': [
                     'concat',
-                    ['get', 'NOTAM_KEY'],
+                    ['get', 'notam_id'],
                     '\n',
-                    ['get', 'LEGAL']
+                    ['get', 'type']
                 ],
                 'text-font': '14px sans-serif',
                 'text-stroke-width': 2,
@@ -554,9 +554,10 @@ function createBaseLayers() {
 
         let refreshTFR = function() {
             let source = new ol.source.Vector({
-                url: 'https://raw.githubusercontent.com/wiedehopf/tar1090-aux/master/tfrs.geojson',
+                // rebuilt from tfr.faa.gov every hour (tar1090-aux/tfrs.geojson was last updated 2025-06-09)
+                url: tfrUrl,
                 format: new ol.format.GeoJSON(),
-                attributions: 'TFRs via FAA hosted on github: <a href="https://github.com/wiedehopf/tar1090-aux" target="_blank">tar1090-aux</a>.'
+                attributions: 'TFRs via FAA (tfr.faa.gov), hourly build: <a href="https://github.com/Mattbusel/faa-tfr-geojson" target="_blank">faa-tfr-geojson</a>.'
             });
             tfrLayer.setSource(source);
         };

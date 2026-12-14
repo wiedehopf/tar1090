@@ -103,6 +103,8 @@
 // noaaRadarOpacity = 0.35;
 // openAIPOpacity = 0.70;
 // tfrOpacity = 0.70;
+// GeoJSON for the TFRs overlay (properties notam_id and type are used for the label)
+// tfrUrl = 'https://raw.githubusercontent.com/Mattbusel/faa-tfr-geojson/data/tfr.geojson';
 
 // -- Marker settings -------------------------------------
 // (marker == aircraft icon)
