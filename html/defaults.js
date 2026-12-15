@@ -78,6 +78,7 @@ let mapContrastPercentage = 0;
 // opacities for various overlays
 let nexradOpacity = 0.35
 let dwdRadolanOpacity = 0.30;
+let imsRadarOpacity = 0.70;
 let rainViewerRadarOpacity = 0.30;
 let rainViewerCloudsOpacity = 0.30;
 let noaaInfraredOpacity = 0.35;
@@ -411,6 +412,9 @@ let baseInfoBlockWidth = 200;
 
 // enable DWD Radolan (NEXRAD like weather for Germany)
 let enableDWD = true;
+
+// enable IMS radar (Israel Meteorological Service, weather radar for Israel)
+let enableIMS = true;
 
 let lastLeg = true;
 

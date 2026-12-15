@@ -757,6 +757,52 @@ function createBaseLayers() {
         europe.push(dwd);
     }
 
+    if (enableIMS) {
+        // Israel Meteorological Service radar: one PNG every 5 minutes, named in Israel time and
+        // published a few minutes late. ims.gov.il has no CORS header on its frame list, so guess
+        // the newest name and step back on error. Bounds are the ones ims.gov.il uses.
+        const imsExtent = ol.proj.transformExtent([31.766293, 29.446866, 37.864813, 34.531897], 'EPSG:4326', 'EPSG:3857');
+        const imsRadar = new ol.layer.Image({
+            name: 'ims_radar',
+            title: 'IMS Radar (Israel)',
+            type: 'overlay',
+            opacity: imsRadarOpacity,
+            visible: false,
+            zIndex: 99,
+        });
+
+        let imsUrl, imsInterval;
+        const loadIms = function(back = 1) {
+            if (back > 12)
+                return;
+            // sv-SE formats as "YYYY-MM-DD HH:MM:SS"; keep the digits up to the minute
+            const stamp = new Date((Math.floor(Date.now() / 300e3) - back) * 300e3)
+                .toLocaleString('sv-SE', {timeZone: 'Asia/Jerusalem'}).replace(/\D/g, '').slice(0, 12);
+            const url = 'https://ims.gov.il/sites/default/files/ims_data/map_images/IMSRadar4GIS/IMSRadar4GIS_' + stamp + '_0.png';
+            if (url == imsUrl)
+                return;
+            // preload so a missing frame never blanks the layer
+            const img = new Image();
+            img.onerror = () => loadIms(back + 1);
+            img.onload = function() {
+                imsUrl = url;
+                imsRadar.setSource(new ol.source.ImageStatic({ url: url, imageExtent: imsExtent,
+                    attributions: 'IMS radar ' + stamp.slice(8, 10) + ':' + stamp.slice(10) }));
+            };
+            img.src = url;
+        };
+
+        imsRadar.on('change:visible', function(evt) {
+            clearInterval(imsInterval);
+            if (evt.target.getVisible()) {
+                loadIms();
+                imsInterval = setInterval(loadIms, 2 * 60 * 1000);
+            }
+        });
+
+        world.push(imsRadar);
+    }
+
     if (true) {
         g.getRainviewerMaps = async function() {
             const response = await fetch("https://api.rainviewer.com/public/weather-maps.json", {credentials: "omit",});

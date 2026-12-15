@@ -97,6 +97,7 @@
 // opacities for various overlays
 // nexradOpacity = 0.35
 // dwdRadolanOpacity = 0.30;
+// imsRadarOpacity = 0.70;
 // rainViewerRadarOpacity = 0.30;
 // rainViewerCloudsOpacity = 0.30;
 // noaaInfraredOpacity = 0.35;
@@ -386,6 +387,7 @@ HideCols = [
 // baseInfoBlockWidth = 200;
 
 //enableDWD = true;
+//enableIMS = true;
 
 // Display only the last leg of a flight in globeIndex mode.
 //lastLeg = true;
