@@ -305,6 +305,19 @@ do
     # keep some stuff around
     mv "$html_path/config.js" "$TMP/config.js" 2>/dev/null || true
     mv "$html_path/upintheair.json" "$TMP/upintheair.json" 2>/dev/null || true
+    mkdir -p "$TMP/geojson/custom"
+    cp -n "$html_path"/geojson/custom/*.geojson "$TMP/geojson/custom/" 2>/dev/null || true
+
+    # list the custom geojson files so the webinterface can add them to the map
+    custom_geojson=()
+    for file in "$TMP"/geojson/custom/*.geojson; do
+        [[ -f "$file" ]] || continue
+        file="${file##*/}"
+        file="${file//\\/\\\\}"
+        file="${file//\"/\\\"}"
+        custom_geojson+=("\"$file\"")
+    done
+    (IFS=,; echo "[${custom_geojson[*]}]") > "$TMP/geojson/custom/index.json"
 
     # in case we have offlinemaps installed, modify config.js
     MAX_OFFLINE=""

@@ -1310,6 +1310,7 @@ function earlyInitPage() {
     document.title = PageName;
 
     initializeUnitsSelector();
+    initializeTrackColorSelector();
     TAR.planeMan.init();
 
     if (loStore['sidebar_width'] != null)
@@ -5002,6 +5003,38 @@ function adjustInfoBlock() {
     }
 }
 
+function validTrackColorBy(value) {
+    return value == 'altitude' || Object.prototype.hasOwnProperty.call(ColorByProperty, value);
+}
+
+function initializeTrackColorSelector() {
+    if (usp.has('trackColorBy') && validTrackColorBy(usp.get('trackColorBy'))) {
+        trackColorBy = usp.get('trackColorBy');
+    } else if (validTrackColorBy(loStore['trackColorBy'])) {
+        trackColorBy = loStore['trackColorBy'];
+    }
+    if (!validTrackColorBy(trackColorBy)) {
+        trackColorBy = 'altitude';
+    }
+
+    jQuery('#track_color_selector')
+        .val(trackColorBy)
+        .on('change', function (e) {
+            if (!validTrackColorBy(e.target.value))
+                return;
+            loStore['trackColorBy'] = trackColorBy = e.target.value;
+            // segments are split according to the selected property, rebuild the tracks from the traces if possible
+            if (loadFinished && !replay) {
+                for (let i in SelPlanes) {
+                    SelPlanes[i].processTrace();
+                }
+            }
+            remakeTrails();
+            refreshFeatures();
+            TAR.altitudeChart.render();
+        });
+}
+
 function initializeUnitsSelector() {
     // Get display unit preferences from local storage otherwise use value previously set defaults.js or config.js
     if (loStore.getItem('displayUnits')) {
@@ -5218,10 +5251,76 @@ function invertMap(evt){
         return 'url("data:image/svg+xml;base64,' + global.btoa(svg) + '")';
     }
 
+    function propertyLegendLabel(prop, val) {
+        switch (prop) {
+            case 'gs':
+            case 'ias':
+                return Math.round(convert_speed(val, DisplayUnits));
+            case 'vs':
+                return +convert_vert_rate(val, DisplayUnits).toFixed(units_for('verticalRate', DisplayUnits) === 'metric' ? 1 : 0);
+            default:
+                return val;
+        }
+    }
+
+    function propertyLegendUnit(prop) {
+        switch (prop) {
+            case 'gs': return 'GS (' + get_unit_label('speed', DisplayUnits) + ')';
+            case 'ias': return 'IAS (' + get_unit_label('speed', DisplayUnits) + ')';
+            case 'vs': return 'VS (' + get_unit_label('verticalRate', DisplayUnits) + ')';
+            case 'rssi': return 'RSSI (dBFS)';
+        }
+        return prop;
+    }
+
+    // legend for ColorByProperty, same geometry as images/alt_legend_*.svg
+    function createPropertyLegendUrl(prop) {
+        const hpoints = ColorByProperty[prop].h;
+        const x0 = 77.89, x1 = 906.28;
+        const v0 = hpoints[0].val, v1 = hpoints[hpoints.length - 1].val;
+        const xOf = (val) => x0 + (x1 - x0) * (val - v0) / (v1 - v0);
+
+        let stops = '';
+        const nStops = 40;
+        for (let i = 0; i <= nStops; i++) {
+            const color = propertyColor(v0 + (v1 - v0) * i / nStops);
+            stops += '<stop offset="' + (i / nStops) + '" stop-color="hsl(' + color[0] + ',' + color[1] + '%,' + color[2] + '%)" />';
+        }
+
+        let ticks = '';
+        for (let i = 0; i < hpoints.length; i++) {
+            const x = xOf(hpoints[i].val);
+            const anchor = (i == hpoints.length - 1) ? 'end' : 'middle';
+            ticks += '<line class="cls-2" x1="' + x + '" x2="' + x + '" y2="14.19"/>';
+            ticks += '<text x="' + x + '" y="26.6" text-anchor="' + anchor + '">' + propertyLegendLabel(prop, hpoints[i].val) + '</text>';
+        }
+
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.6 0 896.2 28.39">'
+            + '<defs><style>.cls-1{fill:url(#linear-gradient);}.cls-2{fill:none;stroke:#000;stroke-miterlimit:10;}'
+            + 'text{font-family:sans-serif;font-size:10px;fill:#000;}</style>'
+            + '<linearGradient id="linear-gradient" x1="' + x0 + '" y1="6.58" x2="' + x1 + '" y2="6.58" gradientUnits="userSpaceOnUse">'
+            + stops + '</linearGradient></defs>'
+            + '<rect class="cls-1" x="' + x0 + '" width="' + (x1 - x0) + '" height="13.17"/>'
+            + '<polyline class="cls-2" points="' + x0 + ' 0 ' + x0 + ' 13.4 ' + x1 + ' 13.4 ' + x1 + ' 0"/>'
+            + ticks
+            + '<text x="72" y="10.5" text-anchor="end" font-weight="bold">' + propertyLegendUnit(prop) + '</text>'
+            + '</svg>';
+
+        return 'url("data:image/svg+xml;base64,' + global.btoa(svg) + '")';
+    }
+
     function loadLegend() {
+        if (ColorByProperty[trackColorBy]) {
+            jQuery('#altitude_chart_button').css("background-image", createPropertyLegendUrl(trackColorBy));
+            jQuery('#altitude_chart').show();
+            return;
+        }
+
         let baseLegend = (units_for('altitude', DisplayUnits) === 'metric') ? 'images/alt_legend_m.svg' : 'images/alt_legend_ft.svg';
 
         jQuery.get(baseLegend, function (data) {
+            if (ColorByProperty[trackColorBy])
+                return;
             jQuery('#altitude_chart_button').css("background-image", createLegendUrl(data));
             jQuery('#altitude_chart').show();
         });
@@ -6626,6 +6725,9 @@ function updateAddressBar() {
         if (traceOpts.showTime) {
             string += '&timestamp=';
             string += Math.ceil(traceOpts.showTime);
+        }
+        if (trackColorBy != 'altitude') {
+            string += '&trackColorBy=' + trackColorBy;
         }
     }
 
