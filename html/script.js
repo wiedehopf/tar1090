@@ -8761,6 +8761,7 @@ function registrationLink(plane) {
         Australia: (reg) => reg.startsWith('VH-') ? `https://www.casa.gov.au/search-centre/aircraft-register?reg=${reg.slice(3)}` : '',
         Jamaica: (reg) => `https://www.jcaa.gov.jm/aircraft-registry/${reg}`,
         Montenegro: (reg) => `https://www.caa.me/en/registri?field_registarska_oznaka1_value=${reg}`,
+        Netherlands: (reg) => reg.startsWith('PH-') ? `https://www.ilent.nl/onderwerpen/luchtvaart/luchtwaardigheid/eigenaren/luchtvaartuigregister#/?q=${reg}` : '',
         Norway: (reg) => `https://www.luftfartstilsynet.no/aktorer/norges-luftfartoyregister/registrerte-luftfartoy/?mark=${reg}`,
         Iceland: (reg) => `https://island.is/en/aircraft-registry?aq=${reg.replace(/^TF-/, '')}`,
         "New Zealand": (reg) => `https://www.aviation.govt.nz/aircraft/aircraft-registration/aircraft-register-search/ShowDetails/${reg.replace(/^ZK-/, '')}`,
