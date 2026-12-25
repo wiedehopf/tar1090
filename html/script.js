@@ -474,7 +474,7 @@ function fetchDone(data) {
         if (!g.firstFetchDone) { afterFirstFetch(); };
 
         // Check for stale receiver data
-        if (last == now && !globeIndex) {
+        if (notNewCounter > 0 && !globeIndex) {
             StaleReceiverCount++;
             if (StaleReceiverCount > 5) {
                 jQuery("#update_error_detail").text("The data from the server hasn't been updated in a while.");
