@@ -3531,6 +3531,12 @@ function refreshPhoto(selected) {
                 displayPhoto();
             }
         });
+        req.fail(function() {
+            this.plane.psAPIresponse = {'photos': []};
+            if (SelectedPlane == this.plane) {
+                displayPhoto();
+            }
+        });
     } else if (planespottingAPI) {
         let req = jQuery.ajax({
             url: 'https://www.planespotting.be/api/objects/imagesRegistration.php?registration=' + selected.registration,
