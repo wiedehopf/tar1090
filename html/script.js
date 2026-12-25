@@ -793,7 +793,7 @@ function fetchData(options) {
                 urlIndex: i,
             });
         } else {
-            req = jQuery.ajax({ url: `${ac_url[i]}`, dataType: 'json', urlIndex: i });
+            req = jQuery.ajax({ url: `${ac_url[i]}`, dataType: 'json', timeout: 15000, urlIndex: i });
         }
         FetchPending.push(req);
 
