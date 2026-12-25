@@ -5572,7 +5572,7 @@ Filter.prototype.set = function(val) {
         filters_active.push(this);
     }
     if (!val && list_index >= 0) {
-        filters_active.splice(list_index);
+        filters_active.splice(list_index, 1);
     }
 
     refreshFilter();
