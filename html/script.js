@@ -8605,7 +8605,9 @@ function refreshHistory() {
             noLongerHidden();
         }
     }).fail(function() {
-        setTimeout(refreshHistory, 500);
+        // one shared retry timer, so repeated visibility changes don't start parallel retry loops
+        clearTimeout(g.refreshHistoryTimer);
+        g.refreshHistoryTimer = setTimeout(refreshHistory, 500);
     });
 }
 
