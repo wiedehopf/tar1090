@@ -191,7 +191,7 @@ let ICAO_Ranges = [
 	{ start: 0x899000, end: 0x8997FF, country: "Taiwan", country_code: "tw" },
 	{ start: 0x8A0000, end: 0x8A7FFF, country: "Indonesia", country_code: "id" },
 	{ start: 0x900000, end: 0x9007FF, country: "Marshall Islands", country_code: "mh" },
-	{ start: 0x901000, end: 0x9017FF, country: "Cook Islands", country_code: "sk" },
+	{ start: 0x901000, end: 0x9017FF, country: "Cook Islands", country_code: "ck" },
 	{ start: 0x902000, end: 0x9027FF, country: "Samoa", country_code: "ws" },
 	{ start: 0xA00000, end: 0xAFFFFF, country: "United States", country_code: "us" },
 	{ start: 0xC00000, end: 0xC3FFFF, country: "Canada", country_code: "ca" },
