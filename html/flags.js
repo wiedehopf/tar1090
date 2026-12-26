@@ -93,15 +93,19 @@ let ICAO_Ranges = [
     // add extra entries that are above the UK and take precedence
     // this is a mess ... let's still try
 	{ start: 0x400000, end: 0x4001BF, country: "Bermuda", country_code: "bm" },
-	{ start: 0x4001C0, end: 0x4001FF, country: "Cayman Islands", country_code: "ky" },
+	{ start: 0x4001C0, end: 0x4002D8, country: "Cayman Islands", country_code: "ky" },
 	{ start: 0x400300, end: 0x4003FF, country: "Turks and Caicos Islands", country_code: "tc" },
+	{ start: 0x42400A, end: 0x424131, country: "Bermuda", country_code: "bm" },
 	{ start: 0x424135, end: 0x4241F2, country: "Cayman Islands", country_code: "ky" },
+	{ start: 0x4241F4, end: 0x4241FF, country: "Falkland Islands", country_code: "fk" },
 	{ start: 0x424200, end: 0x4246FF, country: "Bermuda", country_code: "bm" },
-	{ start: 0x424700, end: 0x424899, country: "Cayman Islands", country_code: "ky" },
-	{ start: 0x424B00, end: 0x424BFF, country: "Isle of Man", country_code: "im" },
+	{ start: 0x424700, end: 0x4248D6, country: "Cayman Islands", country_code: "ky" },
+	{ start: 0x4248D9, end: 0x424A04, country: "Bermuda", country_code: "bm" },
+	{ start: 0x424B00, end: 0x424CE9, country: "Isle of Man", country_code: "im" },
 	{ start: 0x43BE00, end: 0x43BEFF, country: "Bermuda", country_code: "bm" },
 	{ start: 0x43E700, end: 0x43EAFD, country: "Isle of Man", country_code: "im" },
-	{ start: 0x43EAFE, end: 0x43EEFF, country: "Guernsey", country_code: "gg" },
+	{ start: 0x43EAFE, end: 0x43EF5D, country: "Guernsey", country_code: "gg" },
+	{ start: 0x43F6B6, end: 0x43F893, country: "Guernsey", country_code: "gg" },
     // catch all United Kingdom for the even more obscure stuff
 	{ start: 0x400000, end: 0x43FFFF, country: "United Kingdom", country_code: "gb" },
 	{ start: 0x440000, end: 0x447FFF, country: "Austria", country_code: "at" },
