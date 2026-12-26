@@ -7937,7 +7937,9 @@ function loadReplay(ts) {
     let lastAvailable = new Date();
     lastAvailable.setUTCMinutes(Math.floor(lastAvailable.getUTCMinutes() / 30) * 30);
     lastAvailable.setUTCSeconds(0);
-    lastAvailable = lastAvailable.getTime() - 10 * 1000;
+    // don't try and retrieve heatmap files for 60 seconds the nominal creation
+    // there is up to 30 second delay or so in readsb for creating them after the timeframe is over
+    lastAvailable = lastAvailable.getTime() - 60 * 1000;
     if (ts.getTime() > lastAvailable) {
         ts = new Date(lastAvailable);
         ts.setUTCMinutes(Math.floor(ts.getUTCMinutes() / 30) * 30 + 1);
