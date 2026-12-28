@@ -3628,7 +3628,7 @@ function refreshSelected() {
             if (flightawareLinks) {
                 jQuery('#selected_registration').html(getFlightAwareIdentLink(selected.registration, selected.registration));
             } else if (registrationLinks && registrationLink(selected)) {
-                jQuery('#selected_registration').html(`<a class="link" target="_blank" href="${registrationLink(selected)}">${selected.registration}</a>`);
+                jQuery('#selected_registration').html(`<a class="link" target="_blank" href="${escapeHtml(registrationLink(selected))}">${escapeHtml(selected.registration)}</a>`);
             } else {
                 jQuery('#selected_registration').updateText(selected.registration);
             }
@@ -5485,12 +5485,17 @@ function updateAltFilter() {
     }
 }
 
+function escapeHtml(text) {
+    const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(text).replace(/[&<>"']/g, (c) => entities[c]);
+}
+
 function getFlightAwareIdentLink(ident, linkText) {
     if (ident !== null && ident !== "") {
         if (!linkText) {
             linkText = ident;
         }
-        return '<a class="link" target="_blank" href="https://flightaware.com/live/flight/' + ident.trim() + '" rel="noreferrer">' + linkText + '</a>';
+        return '<a class="link" target="_blank" href="https://flightaware.com/live/flight/' + encodeURIComponent(ident.trim()) + '" rel="noreferrer">' + escapeHtml(linkText) + '</a>';
     }
 
     return "";
@@ -5701,11 +5706,11 @@ function getFlightAwareModeSLink(code, ident, linkText) {
             linkText = "FlightAware: " + code.toUpperCase();
         }
 
-        let linkHtml = "<a class=\"link\" target=\"_blank\" href=\"https://flightaware.com/live/modes/" + code ;
+        let linkHtml = "<a class=\"link\" target=\"_blank\" href=\"https://flightaware.com/live/modes/" + encodeURIComponent(code);
         if (ident != null && ident !== "") {
-            linkHtml += "/ident/" + ident.trim();
+            linkHtml += "/ident/" + encodeURIComponent(ident.trim());
         }
-        linkHtml += "/redirect\" rel=\"noreferrer\">" + linkText + "</a>";
+        linkHtml += "/redirect\" rel=\"noreferrer\">" + escapeHtml(linkText) + "</a>";
         return linkHtml;
     }
 
@@ -5722,7 +5727,7 @@ function getPhotoLink(ac) {
             return "";
         return "<a class=\"link\" target=\"_blank\" href=\"https://flightaware.com/photos/aircraft/" + ac.registration.replace(/[^0-9a-z]/ig,'') + "\" rel=\"noreferrer\">FA Photos</a>";
     } else if (showPictures) {
-        return "<a class=\"link\" target=\"_blank\" href=\"https://www.planespotters.net/hex/" + ac.icao.toUpperCase() + "\" rel=\"noreferrer\">View on g.planespotters</a>";
+        return "<a class=\"link\" target=\"_blank\" href=\"https://www.planespotters.net/hex/" + encodeURIComponent(ac.icao.toUpperCase()) + "\" rel=\"noreferrer\">View on g.planespotters</a>";
     }
 }
 
@@ -6673,7 +6678,7 @@ function updateAddressBar() {
 
     if (icaoFilter && !showTrace) {
         string += (string ? '&' : '?');
-        string += 'icaoFilter=' + icaoFilter.join(',')
+        string += 'icaoFilter=' + icaoFilter.map(encodeURIComponent).join(',')
     }
 
     if (shareBaseUrl) {
@@ -9172,13 +9177,13 @@ function setSelectedIcao() {
         return;
     }
     selIcao = selected.icao;
-    let hex_html = "<span style='font-family: monospace;' class=identSmall>Hex:" + NBSP + selected.icao.toUpperCase() + "</span>";
+    let hex_html = "<span style='font-family: monospace;' class=identSmall>Hex:" + NBSP + escapeHtml(selected.icao.toUpperCase()) + "</span>";
     if (globeIndex || shareBaseUrl) {
         if (copiedIcao && (copiedIcao != selected.icao || new Date().getTime() - copyLinkTime > 2000)) {
             copiedIcao = null;
         }
         let copy_link_text = (copiedIcao != null) ? "Copied" : ("Copy" + NBSP + "Link");
-        let icao_link = "<span  class=identSmall><a class='link identSmall' target=\"_blank\" href=\"" + shareLink +
+        let icao_link = "<span  class=identSmall><a class='link identSmall' target=\"_blank\" href=\"" + escapeHtml(shareLink) +
             "\" onclick=\"copyShareLink(); return false;\">" + copy_link_text + "</a></span>";
         hex_html = hex_html + NBSP + NBSP + NBSP + icao_link;
     }
