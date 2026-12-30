@@ -319,10 +319,10 @@ function createBaseLayers() {
     world.push(new ol.layer.Tile({
         source: new ol.source.OSM({
             url: 'https://gibs-{a-c}.earthdata.nasa.gov/wmts/epsg3857/best/' +
-            'MODIS_Terra_CorrectedReflectance_TrueColor/default/' +
+            'VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/' +
             yesterday + '/' +
             'GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',
-            attributions: '<a href="https://terra.nasa.gov/about/terra-instruments/modis">MODIS Terra</a> ' +
+            attributions: '<a href="https://www.earthdata.nasa.gov/data/instruments/viirs">VIIRS NOAA-20</a> ' +
             yesterday + ' Provided by NASA\'s Global Imagery Browse Services (GIBS), part of NASA\'s Earth Observing System Data and Information System (EOSDIS)',
             maxZoom: 9,
             transition: tileTransition,
